@@ -1,0 +1,47 @@
+:root{--cream:#faf6ec;--gold:#b69a63;--sage:#7d8f74;--deep:#3f4f3c;--white:#fffdf8}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font:300 16px/1.7 Jost,sans-serif;color:var(--deep);background:var(--cream);text-align:center}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.25}
+h2{font-size:1.8rem;margin-bottom:18px}
+h3{font-size:1.4rem;margin-top:14px}
+main{max-width:480px;margin:auto;background:var(--white)}
+section{padding:52px 24px}
+/* songket-inspired diamond border */
+section+section::before{content:"◇ ◆ ◇";display:block;color:var(--gold);margin:-30px 0 30px}
+.arch{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;border-radius:200px 200px 8px 8px;padding:80px 20px 36px;width:min(84vw,360px);background:var(--white)}
+#cover{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--sage);transition:transform 1s ease,visibility 1s}
+#cover.gone{transform:translateY(-100%);visibility:hidden}
+.arch>*{animation:rise 1s both}
+.arch>:nth-child(2){animation-delay:.3s}
+.arch>:nth-child(3){animation-delay:.6s}
+.arch>:nth-child(4){animation-delay:.9s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.names{font:400 3.6rem/1.2 "Pinyon Script",cursive;color:var(--gold);margin:16px 0}
+.hero{background:linear-gradient(var(--cream),var(--white))}
+.arabic{font-size:1.6rem;margin-bottom:24px}
+h2.full{margin:12px 0;color:#806a3c}
+.btn{display:inline-block;margin:14px 4px 0;padding:11px 24px;border:1px solid var(--deep);border-radius:40px;background:var(--deep);color:var(--white);font:400 1rem Jost,sans-serif;text-decoration:none;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--sage)}
+.btn.alt{background:none;color:var(--deep)}
+.btn.alt:hover{color:var(--white);background:var(--sage)}
+.btn:disabled{opacity:.5}
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:1.4rem;z-index:4}
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#count div{border:1px solid var(--gold);border-radius:40px 40px 6px 6px;padding:14px 0;font-size:.85rem}
+#count b{display:block;font:600 1.8rem "Cormorant Garamond",serif}
+#gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gallery button{aspect-ratio:3/4;border:0;padding:0;overflow:hidden;border-radius:100px 100px 6px 6px;background:var(--sage);color:#fff;cursor:pointer}
+#gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+#gallery button:hover img{transform:scale(1.05)}
+dialog{margin:auto;border:0;background:none;text-align:center}
+dialog::backdrop{background:#1f291eee}
+dialog img{max-width:90vw;max-height:75vh}
+form label{display:block;text-align:left;margin-bottom:12px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--gold);border-radius:8px;background:var(--white);color:inherit}
+#wishes{list-style:none;padding:0;margin-top:24px;max-height:340px;overflow:auto}
+#wishes li{border-bottom:1px solid #b69a6355;padding:10px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

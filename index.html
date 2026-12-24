@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walimatulurus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<div id="cover">
+  <div class="arch">
+    <p>Walimatulurus</p>
+    <h1 class="names"></h1>
+    <p data-f="dateText"></p>
+    <button id="open" class="btn">Buka jemputan</button>
+  </div>
+</div>
+
+<button id="music" aria-label="Main atau henti muzik" hidden>♪</button>
+
+<main>
+  <section class="hero">
+    <p class="arabic" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <p data-f="hosts"></p>
+    <p>dengan penuh kesyukuran menjemput Dato’ / Datin / Tuan / Puan ke majlis perkahwinan anakanda kami</p>
+    <h2 class="full" data-f="brideFull"></h2>
+    <p>bersama pasangannya</p>
+    <h2 class="full" data-f="groomFull"></h2>
+  </section>
+
+  <section>
+    <h2>Menghitung hari</h2>
+    <div id="count"></div>
+  </section>
+
+  <section>
+    <h2>Butiran majlis</h2>
+    <p data-f="dateText"></p>
+    <p data-f="timeText"></p>
+    <h3 data-f="venue"></h3>
+    <p data-f="address"></p>
+    <a id="gmaps" class="btn" target="_blank" rel="noopener">Google Maps</a>
+    <a id="waze" class="btn alt" target="_blank" rel="noopener">Waze</a>
+  </section>
+
+  <section>
+    <h2>Galeri</h2>
+    <div id="gallery"></div>
+  </section>
+
+  <section>
+    <h2>Sahkan kehadiran</h2>
+    <form id="rsvp">
+      <label>Nama <input name="name" required maxlength="80"></label>
+      <label>Kehadiran
+        <select name="attend"><option>Hadir</option><option>Tidak hadir</option></select></label>
+      <label>Bilangan tetamu <input name="guests" type="number" min="1" max="10" value="1" required></label>
+      <button class="btn">Hantar RSVP</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Ucapan</h2>
+    <form id="wish">
+      <label>Nama <input name="name" required maxlength="80"></label>
+      <label>Ucapan anda <textarea name="message" rows="3" required maxlength="300"></textarea></label>
+      <button class="btn">Hantar ucapan</button>
+      <p class="status" role="status"></p>
+    </form>
+    <ul id="wishes"></ul>
+  </section>
+
+  <section>
+    <h2>Ada pertanyaan?</h2>
+    <a id="wa" class="btn" target="_blank" rel="noopener">WhatsApp kami</a>
+  </section>
+</main>
+
+<dialog id="viewer"><img alt="Gambar pengantin"><form method="dialog"><button class="btn">Tutup</button></form></dialog>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
